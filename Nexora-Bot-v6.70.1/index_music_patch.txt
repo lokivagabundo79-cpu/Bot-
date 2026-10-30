@@ -1,0 +1,53 @@
+PATCH DO INDEX.JS — SISTEMA DE MÚSICA
+
+1) NO CLIENT, adicione o intent GuildVoiceStates.
+
+SEU TRECHO ATUAL:
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent
+  ]
+});
+
+TROQUE POR:
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent,
+    GatewayIntentBits.GuildVoiceStates
+  ]
+});
+
+
+2) LOGO DEPOIS DE CRIAR O CLIENT, adicione:
+
+const {
+  setupMusic
+} = require("./systems/music/player");
+
+setupMusic(client);
+
+
+FICA ASSIM:
+
+const client = new Client({
+  intents: [
+    GatewayIntentBits.Guilds,
+    GatewayIntentBits.GuildMessages,
+    GatewayIntentBits.MessageContent,
+    GatewayIntentBits.GuildVoiceStates
+  ]
+});
+
+const {
+  setupMusic
+} = require("./systems/music/player");
+
+setupMusic(client);
+
+
+3) NÃO CRIE OUTRO interactionCreate.
+Seu index atual já encaminha botões para handleButton dos comandos.

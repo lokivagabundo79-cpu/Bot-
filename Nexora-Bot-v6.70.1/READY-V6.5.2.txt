@@ -1,0 +1,16 @@
+NEXORA V6.5.2
+
+/start bot = inicialização completa do RP.
+
+- ativa 23 módulos RP
+- sincroniza comandos imediatamente
+- prepara canais/cargos necessários
+- preserva comandos administrativos em painéis
+- CTRL Z restaura módulos ao estado anterior e remove somente recursos criados pela ação
+
+Validações estáticas executadas:
+- npm run check
+- npm run validate:setup
+- npm run validate:installer-safety
+- npm run validate:vip
+- npm run audit

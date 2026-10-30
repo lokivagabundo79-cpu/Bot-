@@ -1,0 +1,19 @@
+NEXORA BOT v6.60.3 — COLAB + REEL + SELO VERIFICADO
+
+1) Extraia o HOTFIX e copie os arquivos PARA DENTRO da pasta:
+   C:\Users\gabri\Downloads\Nexora-Bot-Atual
+   Preserve a pasta .git, .env e os arquivos de banco/dados.
+2) No CMD dessa pasta:
+   git status
+   git add .
+   git commit -m "Nexora Bot v6.60.3 - Colab Reel Verificado"
+   git push origin main
+3) Aguarde o deploy Active no Railway. Rode `npm run deploy` em ambiente com variáveis DISCORD_TOKEN/CLIENT_ID corretamente configuradas, porque `/publicar` ganhou a opção Reel.
+4) Uso: `/nexora-instagram publicar midia1:<foto ou video> [midia2...midia5] [reel:Sim/Nao] [legenda]`.
+   Se Reel: Sim, Mídia 1 precisa ser um vídeo; mídias 2-5 devem ficar vazias.
+5) Colab: em um post, clique `•••` → `Colab`; escolha o usuário. Ele pode aceitar em `/kurogramplus central` → Colaborações.
+6) SELO: arquivo para enviar ao Discord: `assets/kurogram/verificado.png` (imagem enviada pelo usuário). Em Configurações do Servidor → Emojis, envie esse PNG com nome `verificado`. Ative o modo desenvolvedor no Discord, copie o ID do emoji e crie a variável Railway `KUROGRAM_VERIFIED_EMOJI` com valor `<:verificado:ID>` (substituir ID pelo real, sem aspas). Reinicie o bot. Staff verifica o usuário por `/kurogramplus verificar usuario:@pessoa`. O emoji exato precisa existir no Discord: o PNG sozinho não renderiza como emoji inline.
+7) Dashboard permanece v5.60.0; nenhuma alteração no site.
+8) Nunca use `git push --force` nem envie .env/token.
+
+VALIDAÇÃO: checagens de sintaxe e de estrutura estática. Sem teste real de Discord/Railway neste ambiente.

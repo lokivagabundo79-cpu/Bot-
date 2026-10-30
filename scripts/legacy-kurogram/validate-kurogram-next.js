@@ -1,0 +1,15 @@
+const fs=require('node:fs'); const path=require('node:path');
+const root=path.resolve(__dirname,'..'); const read=p=>fs.readFileSync(path.join(root,p),'utf8'); const errors=[]; const ok=(v,m)=>{if(!v)errors.push(m)};
+const main=read('commands/kurogram.js'); const plus=read('commands/kurogramplus.js'); const db=read('systems/kurogram-next/database.js'); const worker=read('systems/kurogram-next/worker.js'); const index=read('index.js'); const web=read('systems/web/server.js');
+ok(index.includes('[['+'"kg2:"'+'], "kurogramplus"]'),'namespace kg2 não roteado para kurogramplus');
+ok(index.includes("kurogram-next/worker"),'worker Kurogram 3.0 não iniciado');
+for(const token of ['kurogram_profile_meta','kurogram_follow_requests','kurogram_blocks','kurogram_post_media','kurogram_polls','kurogram_messages','kurogram_scheduled_posts','kurogram_entities','kurogram_collaborators','kurogram_events','kurogram_questions','kurogram_content_reports']) ok(db.includes(token),`estrutura ausente: ${token}`);
+for(const token of ['kurogram_save_','kurogram_report_','kurogram_collab_','kurogram_clike_','kurogram_cdelete_']) ok(main.includes(token),`ação de post/comentário ausente: ${token}`);
+ok(main.includes('\"midia1\"')&&main.includes('\"midia5\"'),'carrossel /kurogram publicar não expõe Mídia 1..5');
+ok(main.includes('kurogram_more_')&&main.includes('buildPostMoreOptionsRow'),'menu ••• de publicação não está implementado');
+ok(!main.includes('kurogram_publish_more_modal'),'fluxo antigo de rascunho/mais opções ainda está ativo');
+for(const token of ['central','explorar','privacidade','bloquear','enquete','mensagens','caixinha','analytics','arquivar','agendar','entidade']) ok(plus.includes(`setName("${token}")`)||plus.includes(`setName('${token}')`),`subcomando ausente: ${token}`);
+for(const token of ['kg2:poll:','kg2:requests','kg2:wrapped','kg2:events','kg2:collabs','kg2:entities']) ok(plus.includes(token),`componente Kurogram 3.0 ausente: ${token}`);
+ok(worker.includes('dueScheduled')&&worker.includes('syncEntitiesForGuild'),'worker não cobre agendados + entidades');
+ok(web.includes('/api/admin/kurogram-next'),'API Admin 2.0 ausente');
+if(errors.length){console.error('❌ Kurogram 3.0:\n - '+errors.join('\n - '));process.exit(1)} console.log('✅ Kurogram 3.0: contratos estruturais aprovados.');

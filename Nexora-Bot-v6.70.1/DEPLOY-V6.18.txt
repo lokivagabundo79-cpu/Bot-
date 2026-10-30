@@ -1,0 +1,49 @@
+NEXORA v6.18.0 — DEPLOY
+========================
+
+BOT / RAILWAY
+1. Substitua os arquivos do projeto pelos arquivos da pasta bot.
+2. Preserve suas variáveis atuais do Railway.
+3. Adicione, se for usar licença automática:
+   NEXORA_LICENSE_WEBHOOK_SECRET=um_segredo_longo_e_aleatorio
+4. NEXORA_LEGACY_LICENSES_JSON é opcional e serve apenas para migração de licenças antigas.
+5. Railway deve usar Node >= 20.11.
+
+Se seu Railway está conectado ao Git:
+  git add .
+  git commit -m "Nexora v6.18 Studio"
+  git push origin main
+
+Se você sincroniza slash commands manualmente:
+  npm ci
+  npm run deploy
+  npm start
+
+Observação: a v6.18 não adiciona novos slash commands para o Studio; as novidades ficam no Dashboard. Portanto o deploy de comandos não é obrigatório se os comandos atuais já estão sincronizados.
+
+SITE
+1. Publique a pasta site no Netlify/Vercel como já faz hoje.
+2. Confira site/assets/config.js ou NEXORA_API_URL, conforme seu tipo de deploy.
+3. A página status.html agora mostra API, bot, banco e dashboard.
+
+VALIDAÇÃO FEITA NESTE PACOTE
+- 155 arquivos de produção passaram no check de sintaxe.
+- Setup: 28 cargos e 52 canais/categorias cobertos.
+- Instalador: núcleo isolado, módulos opt-in e reversão rastreada.
+- VIP validado.
+- Auditoria comercial: 0 IDs Discord legados hardcoded e 0 possíveis segredos hardcoded.
+
+NOVO NO DASHBOARD
+- Configuração inicial guiada
+- Presets de servidor
+- Nexora Assistente
+- Marketplace de módulos
+- Analytics
+- Diagnóstico e reparo
+- Backups automáticos/manuais
+- CTRL Z por snapshots
+- Sandbox
+- Notificações
+- Atualizações globais
+- Planos + webhook de licença
+- Status público

@@ -1,0 +1,60 @@
+NEXORA V6.3 — AUTO SERVER / CENTRAL
+===================================
+
+O QUE FOI ADICIONADO
+--------------------
+- Aba "Servidor" dentro do /central.
+- Botão Configurar Servidor: cria tudo automaticamente e não duplica recursos.
+- Botão Reparar Estrutura: recria somente cargos/canais ausentes.
+- Diagnóstico de banco, permissões, cargos, canais e autorole.
+- Cargos automáticos: Administração, Staff, Membro, VIP e Atualizações.
+- Autorole: novos membros recebem o cargo Membro configurado; bots são ignorados.
+- Categoria "╭・💻 NEXORA".
+- #novidades (somente equipe), fórum de bugs, fórum de dúvidas, fórum de ideias,
+  fórum de novos sistemas, #recursos e #logs-nexora privado.
+- Tags de fórum e status moderados para resolvido/aceito/planejado/lançado.
+- Guia automático quando um tópico de bug/dúvida/ideia é criado.
+- Votação persistente 👍/👎 nas ideias e pedidos de novos sistemas.
+- Gerenciamento de canais/cargos e autorole dentro do /central.
+- guildCreate com botão "Configurar Servidor".
+- AUTO_SETUP=true opcional para configurar automaticamente quando o bot entra.
+- Tabelas SQLite por guild_id: nexora_guild_config, nexora_idea_votes,
+  nexora_setup_logs.
+
+DEPLOY NO RAILWAY
+-----------------
+1. Substitua os arquivos do projeto pelos desta versão.
+2. Mantenha seu TOKEN e DATABASE_PATH nas Variables do Railway.
+3. Não é necessário adicionar dependências novas.
+4. Faça o redeploy/restart normalmente.
+5. No Discord: /central -> Servidor -> Configurar Servidor.
+
+AUTO SETUP AO ENTRAR
+--------------------
+Por padrão: AUTO_SETUP=false
+- O bot entra e envia um botão de instalação.
+
+Se quiser instalação imediata:
+AUTO_SETUP=true
+
+SLASH COMMANDS
+--------------
+Não foi criado comando slash novo; /central foi expandido.
+Com AUTO_SYNC_COMMANDS=true não é necessário rodar npm run deploy apenas por esta atualização.
+Se sua instalação usa deploy manual, npm run deploy continua compatível.
+
+VALIDAÇÃO EXECUTADA
+-------------------
+- npm run check: OK
+- npm run validate:setup: OK
+- npm run validate:vip: OK
+- npm run audit: OK
+- 0 IDs Discord hardcoded encontrados pelo commercial audit
+- 0 tabelas sem guild_id
+- 0 possíveis segredos hardcoded
+
+OBSERVAÇÃO SOBRE TESTE LOCAL
+----------------------------
+O validate:commands depende das dependências npm instaladas. O ambiente de montagem
+usado para preparar este pacote não manteve node_modules; no Railway o npm instala
+as dependências definidas no package.json/package-lock.json normalmente.

@@ -1,0 +1,23 @@
+NEXORA v6.32.0 — DEPLOY DE SEGURANÇA WEB
+
+1) Railway (serviço do bot)
+- NEXORA_SITE_URL=https://SEU-DOMINIO
+- NEXORA_PROXY_SECRET=UMA_CHAVE_ALEATORIA_LONGA
+
+Opcional, se usar mais de um domínio oficial:
+- NEXORA_ALLOWED_ORIGINS=https://www.seudominio.com,https://preview-oficial.exemplo.com
+
+2) Cloudflare Pages / Netlify / Vercel (site)
+- NEXORA_API_URL=https://SEU-RAILWAY-DOMINIO
+- NEXORA_PROXY_SECRET=EXATAMENTE_A_MESMA_CHAVE_DO_RAILWAY
+
+A chave NÃO deve ser colocada em assets/config.js, HTML ou JavaScript do navegador.
+Os proxies server-side deste pacote inserem a chave automaticamente.
+
+Gerar uma chave no Windows CMD/PowerShell, se tiver Node instalado:
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+
+IMPORTANTE:
+- Não precisa rodar npm run deploy/deploy-commands para esta atualização.
+- Reinicie/redeploy o serviço do Railway depois de salvar as variáveis.
+- Faça novo deploy do site depois de salvar as variáveis do host.

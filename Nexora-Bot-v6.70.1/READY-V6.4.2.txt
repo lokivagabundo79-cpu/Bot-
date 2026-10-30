@@ -1,0 +1,9 @@
+NEXORA V6.4.2 — SECURITY TOGGLE FIX
+
+- /central > Segurança agora mostra o botão Ativar/Desativar Segurança na mesma linha principal.
+- Ao desativar, os 5 canais registrados da Central de Segurança são apagados e a categoria também é removida.
+- Ao ativar novamente, a estrutura de monitoramento é recriada/reparada sem duplicar.
+- CTRL Z preservado e reforçado: desfaz apenas os recursos realmente criados pela última configuração/reparo do Nexora.
+- Recursos que já existiam antes do setup não são apagados pelo CTRL Z.
+
+Não há slash command novo; não precisa redeploy dos comandos por causa deste patch.

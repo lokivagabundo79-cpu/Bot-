@@ -1,0 +1,12 @@
+NEXORA BOT v6.60.2 — KUROGRAM CAROUSEL CLEAN
+
+1. Copie o hotfix por cima de Nexora-Bot-Atual.
+2. Rode:
+   git status
+   git add .
+   git commit -m "Nexora Bot v6.60.2 - Kurogram carousel clean"
+   git push origin main
+3. Aguarde o Railway concluir o deploy.
+4. Rode `npm run deploy` porque o schema de `/kurogram publicar` mudou.
+
+O site não precisa ser atualizado.

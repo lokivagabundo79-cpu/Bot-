@@ -1,0 +1,44 @@
+{
+  "name": "nexora-discord-platform",
+  "version": "6.60.1",
+  "description": "Nexora — plataforma modular para Discord com Kurogram 3.0, Quality Center, denúncias, punições, clubes, organizações e VIP.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js",
+    "check": "node scripts/check.js",
+    "doctor": "node scripts/doctor.js",
+    "audit": "node scripts/commercial-audit.js",
+    "migrate:v5": "node scripts/migrate-v5.js",
+    "validate:setup": "node scripts/validate-setup.js",
+    "validate:commands": "node scripts/validate-command-names.js",
+    "validate:package": "node scripts/validate-package.js",
+    "validate:static": "npm run check && npm run validate:setup && npm run validate:installer-safety && npm run validate:vip && npm run validate:modules && npm run validate:security && npm run validate:web-security && npm run validate:theme && npm run validate:components && npm run validate:organizations && npm run validate:clubs && npm run validate:punishments && npm run validate:reports && npm run validate:qol && npm run validate:release && npm run validate:smoke && npm run validate:deep && npm run validate:foundation && npm run validate:kurogram && npm run audit",
+    "validate": "npm run validate:static && npm run validate:commands",
+    "validate:vip": "node scripts/validate-vip.js",
+    "validate:installer-safety": "node scripts/validate-installer-safety.js",
+    "validate:modules": "node scripts/validate-module-coverage.js",
+    "validate:security": "node scripts/validate-security.js",
+    "validate:smoke": "node scripts/smoke-stability.js",
+    "validate:web-security": "node scripts/validate-web-security.js",
+    "validate:deep": "node scripts/deep-audit.js",
+    "validate:theme": "node scripts/validate-theme-engine.js",
+    "validate:components": "node scripts/validate-component-router.js",
+    "validate:organizations": "node scripts/validate-organizations.js",
+    "validate:release": "node scripts/validate-release-consistency.js",
+    "validate:qol": "node scripts/validate-qol.js",
+    "validate:clubs": "node scripts/validate-clubs.js",
+    "validate:foundation": "node scripts/validate-foundation.js",
+    "validate:punishments": "node scripts/validate-punishments.js",
+    "validate:reports": "node scripts/validate-reports.js",
+    "validate:kurogram": "node scripts/validate-kurogram-next.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "discord.js": "^14.27.0",
+    "dotenv": "^17.2.2"
+  },
+  "engines": {
+    "node": ">=20.11.0"
+  }
+}

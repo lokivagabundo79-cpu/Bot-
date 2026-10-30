@@ -1,0 +1,9 @@
+NEXORA BOT v6.23.4 — COMMAND SYNC HANG FIX
+
+Railway:
+AUTO_SYNC_COMMANDS=true
+COMMAND_REGISTRATION_MODE=guild
+CLEAR_GLOBAL_COMMANDS_ON_GUILD_SYNC=true
+NEXORA_ALLOW_GLOBAL_COMMANDS=false
+
+Depois do deploy, reinicie o serviço uma vez. A limpeza dos comandos globais antigos acontece no boot, não durante o clique da dashboard.

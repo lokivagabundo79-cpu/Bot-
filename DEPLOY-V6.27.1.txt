@@ -1,0 +1,13 @@
+NEXORA v6.27.1 — CLUBES POR PERMISSAO
+
+1. Suba a pasta Nexora-Bot-v6.27.1 no Railway substituindo a versão anterior.
+2. Não é necessário recriar o banco de dados.
+3. Reinicie/redeploy o serviço do bot.
+4. Não é necessário rodar deploy de slash commands: nenhum nome/estrutura de comando foi alterado.
+5. Na Dashboard: Permissões -> escolha o cargo -> marque "Gerenciar clubes" -> Salvar.
+6. O cargo autorizado pode usar /lider clube clube:NOME para administrar qualquer clube.
+7. Líderes de clube continuam gerenciando somente o próprio clube.
+
+Compatibilidade:
+- Staff/Admin continuam funcionando.
+- world.manage continua aceito.

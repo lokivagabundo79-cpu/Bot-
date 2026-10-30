@@ -1,0 +1,9 @@
+NEXORA BOT v6.29.0 — DEPLOY RAILWAY
+
+1. Suba todo o conteúdo deste pacote para o projeto atual do bot.
+2. Mantenha as variáveis de ambiente atuais e o volume/banco persistente.
+3. Não apague o banco: a personalização nova migra automaticamente para schema v10.
+4. Execute normalmente pelo comando de start já usado no Railway.
+5. Atualize também o Site v5.5.0 para acessar todos os novos controles visuais.
+
+Não há OPENAI_API_KEY nem dependência de IA nesta versão.

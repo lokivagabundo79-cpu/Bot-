@@ -1,0 +1,13 @@
+NEXORA v6.20.0 — ACTIVITY MONITOR
+
+1. Suba esta pasta no projeto Railway que já executa o Nexora.
+2. Mantenha as variáveis atuais; nenhuma variável nova é obrigatória.
+3. Deploy:
+
+   git add .
+   git commit -m "Nexora v6.20 Activity Monitor"
+   git push origin main
+
+4. Não há novo slash command obrigatório. O Monitor é ativado/configurado pelo Dashboard.
+5. Se ativado pelo Marketplace/Preset, o instalador pode criar `💤・inatividade` para alertas da Staff.
+6. Publique o Site v4.6 Activity junto com o bot para usar o novo painel.

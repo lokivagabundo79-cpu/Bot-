@@ -1,0 +1,47 @@
+NEXORA V6.6.1 — PRONTO PARA SUBIR
+
+PRINCIPAL AJUSTE
+- Todos os sistemas do catálogo modular agora controlam seus comandos.
+- Ao desativar um módulo, seus slash commands somem automaticamente do menu /.
+- Botões, menus e modais antigos do sistema também deixam de responder.
+- Ao reativar, os comandos voltam automaticamente.
+
+MÓDULOS
+- Rede social
+- Microblog
+- Matches
+- Missões
+- Pontos
+- Economia
+- Empresas
+- Territórios
+- Gangues
+- Clubes
+- Turmas
+- Atendimento
+- Polícia
+- Sorteios
+- Eventos
+- Sugestões
+- Advertências
+- Aprovações
+- Reputação
+- VIP
+- Fichas & Perfis
+- Tickets
+- Times
+- Interações
+
+COMANDOS CENTRAIS QUE NÃO SOMEM
+/central, /staff, /start, /ajuda e /customizarbot continuam disponíveis para evitar bloquear a administração.
+
+TICKETS
+- O /ticket continua sem banner/imagem.
+
+DEPLOY
+1. Substitua os arquivos do projeto.
+2. git add .
+3. git commit -m "Nexora V6.6.1 - modulos completos"
+4. git push
+
+Com AUTO_SYNC_COMMANDS=true e COMMAND_REGISTRATION_MODE=guild, o Railway sincroniza a lista / ao iniciar.

@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c101e"><title>Whitelist · Nexora</title><link rel="stylesheet" href="/whitelist-assets/style.css"></head>
+<body>
+<div class="app">
+  <aside class="sidebar"><a class="brand" href="/">✦ <span>Nexora</span></a><div class="side-label">SERVIDOR</div><div id="serverName" class="side-server">Carregando...</div>
+    <nav aria-label="Menu"><button data-tab="apply" class="nav active">📝 &nbsp; Minha whitelist</button><button data-tab="queue" class="nav admin-only hidden">📥 &nbsp; Analisar fichas</button><button data-tab="config" class="nav admin-only hidden">⚙️ &nbsp; Configurar whitelist</button></nav>
+    <div class="side-foot">Nexora • Whitelist integrada ao Discord</div>
+  </aside>
+  <main><header class="top"><div><div class="eyebrow">NEXORA / WHITELIST</div><h1 id="pageHeading">Faça sua whitelist</h1></div><div class="account"><span id="username">Não conectado</span><button id="login" class="primary">Entrar com Discord</button><button id="logout" class="ghost hidden">Sair</button></div></header>
+  <div id="toast" class="notice hidden" role="status" aria-live="polite"></div>
+  <section id="apply" class="screen"><div class="hero"><div class="pill">🎓 ROLEPLAY</div><h2 id="wlTitle">Whitelist</h2><p id="wlIntro">Preencha uma ficha do seu personagem para entrar no servidor.</p><p id="wlInstructions" class="soft"></p></div>
+    <div id="needLogin" class="card"><h3>👋 Primeiro, entre com o Discord</h3><p>É assim que a Staff sabe qual conta está enviando a ficha. Você não precisa digitar sua senha aqui.</p><button id="loginMain" class="primary">Entrar com Discord</button></div>
+    <div id="currentStatus" class="card hidden"></div>
+    <div id="applicationBox" class="card hidden"><div class="progress-header"><b id="stepHeading">Etapa 1 de 3</b><small>Suas respostas ficam neste navegador até você enviar.</small></div><div class="progress"><div id="progressFill"></div></div><div id="questionFields"></div><div class="actions"><button id="back" class="ghost">← Voltar</button><button id="next" class="primary">Continuar →</button></div><p class="soft small">⚠️ Não informe senha, telefone ou dados privados.</p></div>
+  </section>
+  <section id="queue" class="screen hidden"><div class="section-head"><h2>📥 Analisar fichas</h2><p>Fichas enviadas pelo site e pelo Discord aparecem juntas. Abra as respostas, aprove, peça correção ou recuse.</p></div><div id="stats" class="stat-row"></div><div class="card"><div class="row between"><h3>Fichas recebidas</h3><div class="queue-controls"><button id="refreshQueue" type="button" class="ghost">↻ Atualizar</button><select id="filter"><option value="waiting">Aguardando</option><option value="all">Todas</option><option value="approved">Aprovadas</option><option value="review">Pediram correção</option><option value="rejected">Recusadas</option></select></div></div><div id="applications" class="stack"></div></div><div id="reviewDetail" class="card hidden"><h3 id="detailTitle"></h3><div id="detailAnswers" class="stack"></div><label for="reviewReason">Motivo ou orientação para o jogador (quando necessário)</label><textarea id="reviewReason" maxlength="1200" placeholder="Ex.: Faltou explicar a personalidade do personagem."></textarea><div class="actions wrap"><button id="approve" class="success">✅ Aprovar</button><button id="askChanges" class="ghost">✏️ Pedir correção</button><button id="reject" class="danger">❌ Recusar</button></div></div></section>
+  <section id="config" class="screen hidden"><div class="section-head"><h2>⚙️ Personalizar whitelist</h2><p>As alterações aparecem automaticamente para os próximos jogadores. Só pessoas autorizadas podem salvar.</p></div>
+    <div class="card stack"><label class="toggle"><input id="enabled" type="checkbox" checked> Aceitar novas whitelist</label><label>Título do painel<input id="title" maxlength="100" placeholder="Ex.: Whitelist • Colégio Kurogane"></label><label>Texto de boas-vindas<textarea id="introduction" maxlength="1200"></textarea></label><label>Instruções para os jogadores<textarea id="instructions" maxlength="1600"></textarea></label><label>Mensagem para os aprovados<textarea id="approvalMessage" maxlength="500"></textarea></label></div>
+    <div class="card"><div class="row between"><div><h3>Perguntas da whitelist</h3><p class="soft">Edite o enunciado e o exemplo. É possível adicionar, remover e mudar a ordem.</p></div><button id="addQuestion" class="ghost">+ Pergunta</button></div><div id="questionEditor" class="stack"></div></div><div class="actions"><button id="saveConfig" class="primary">Salvar alterações</button></div>
+  </section>
+  <footer>✦ Nexora • Sua sessão usa autenticação do Discord.</footer>
+  </main>
+</div>
+<script defer src="/whitelist-assets/app.js"></script></body></html>

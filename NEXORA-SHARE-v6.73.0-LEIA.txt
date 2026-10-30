@@ -1,0 +1,45 @@
+NEXORA PHONE v6.73.0 — APP "TELA"
+=================================
+O QUE FOI ADICIONADO
+- Novo ícone Tela na home do /celular, sem criar nenhum comando Discord novo.
+- Salas externas por servidor e por usuário, com títulos e duração do convite de 24h.
+- Até 2 salas ativas e 5 criadas por dia por usuário.
+- Convites para até 10 contatos salvos no próprio Nexora Phone.
+- Convite aparece em Tela e Avisos, com ação "Ver sala".
+- Abrir sala em navegador externo pelo Discord Embedded App SDK.
+- Copiar link HTTPS, remover convite, avisos de segurança.
+- SQLite aditivo: nexora_phone_share_rooms e nexora_phone_share_invites.
+- Respeita o login OAuth do Phone, a associação ao servidor, contatos e bloqueios.
+
+COMO USAR
+1. /celular -> Tela -> escreva o nome -> Criar sala.
+2. Abra a sala; a Activity pedirá autorização para abrir o navegador.
+3. No provedor externo, faça o login exigido para iniciar a sala (meet.jit.si exige conta do anfitrião).
+4. Ative sala de espera/senha nas opções do provedor.
+5. Convide amigos que estejam nos seus Contatos do Nexora Phone.
+6. Os amigos abrem /celular -> Tela -> Convites recebidos -> Entrar na sala.
+7. No provedor, o anfitrião escolhe compartilhar janela, guia ou tela e dá permissão no navegador.
+
+LIMITE IMPORTANTE
+Não transmite imagens/vídeo dentro do Discord e não reativa Go Live. O serviço
+independente controla o vídeo, as regras e a moderação. O link da sala é um
+convite, NÃO uma barreira de acesso: pessoas que receberem o link podem tentar
+entrar. A sala expira apenas na lista do Nexora em 24 horas. Remover um convite
+NÃO encerra a sessão na plataforma externa; encerre-a lá também.
+
+REGULATÓRIO
+A suspensão das transmissões do Discord no Brasil permanece em vigor; este
+módulo não integra áudio ou vídeo na Activity. Antes de usar o recurso com
+menores, avalie as regras do serviço externo e obrigações de segurança e
+moderação; considere desativar via NEXORA_SHARE_ENABLED=false.
+
+PUBLICAÇÃO
+- Substitua arquivos do bot e publique no GitHub/Railway normalmente.
+- O npm postinstall executa o Vite build do Phone (npm run build:phone).
+- Comando /celular permanece idêntico, não exige redeploy de slash commands.
+- Para desenvolvimento: npm install && npm run build:phone.
+- Este ambiente não teve acesso ao npm registry; o build Vite não foi testado
+  localmente. Sintaxe JS e os testes estáticos do Phone passaram.
+
+VERSÕES
+Bot 6.73.0 / Dashboard 5.64.0 permanece compatível.

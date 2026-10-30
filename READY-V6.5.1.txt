@@ -1,0 +1,12 @@
+NEXORA V6.5.1 — START + CTRL Z
+
+/start voltou aos slash commands.
+
+/start bot      -> instala somente a base segura do Nexora
+/start reparar  -> repara apenas base + módulos explicitamente ativos
+/start status   -> verifica a estrutura vinculada
+
+As respostas do /start exibem o botão CTRL Z ligado ao mesmo histórico seguro da /central.
+O CTRL Z remove somente recursos registrados como criados pela última operação automática.
+
+Depois de subir no Railway, rode npm run deploy uma vez (ou use AUTO_SYNC_COMMANDS=true) para o Discord voltar a publicar /start.

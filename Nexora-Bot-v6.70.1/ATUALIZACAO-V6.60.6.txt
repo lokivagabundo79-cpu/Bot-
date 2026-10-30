@@ -1,0 +1,20 @@
+NEXORA v6.60.6 — CORREÇÃO DE COLABORAÇÕES
+
+- Convites agora enviados ao convidado por DM, com botões Aceitar/Recusar.
+- Novo subcomando Instagram > convites para listar e responder convites,
+  inclusive os criados nas versões anteriores (sem DM).
+- Corrigida mensagem que apontava para /kurogramplus central.
+- Convites aceitos atualizam o post e aparecem no perfil do colaborador.
+- Convites recusados são retirados da lista de pendentes.
+- DMs bloqueadas não invalidam convite: alternativa pelo comando do servidor.
+- Suporta botões de DMs mesmo quando a interação não tem guildId.
+
+PUBLICAÇÃO (GIT):
+ git status
+ git add .
+ git commit -m "Nexora Bot v6.60.6 - Collabs por DM e convites no Instagram"
+ git push origin main
+
+ATUALIZAR COMANDOS: npm run deploy (se necessário)
+
+NOTA: mantenha os dados existentes do banco; não faça wipe.

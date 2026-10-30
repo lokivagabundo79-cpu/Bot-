@@ -1,0 +1,43 @@
+NEXORA / KUROGRAM — CARROSSEL INDIVIDUAL (2026)
+
+Problema:
+  Botões Anterior/Próxima chamavam interaction.update() em um post público.
+  Isso alterava a foto para TODOS os jogadores.
+
+Comportamento novo:
+  - Post público continua igual. Cliques de qualquer pessoa não alteram a foto global.
+  - O clique abre um carrossel PRIVADO (ephemeral) no Discord para aquela pessoa.
+  - Próxima/Anterior dentro desse visualizador editam SOMENTE a mensagem privada.
+  - Formulário antigo, localização, marcações, reações e Mais opções permanecem.
+  - Posts já presos em 2/2 podem ser re-renderizados na foto 1 com reparar-post.
+
+COMO INSTALAR:
+  1. Extraia instalar-carrossel-individual.js na pasta Nexora-Bot-Atual.
+  2. Execute no CMD dessa pasta:
+       node instalar-carrossel-individual.js
+       node instalar-carrossel-individual.js --apply
+       node --check commands\kurogram.js
+       npm run validate:kurogram
+       git diff --check
+  3. SE A SIMULAÇÃO/VALIDAÇÃO NÃO TIVER ERROS:
+       git add commands/kurogram.js
+       git commit -m "Corrigir carrossel individual do Kurogram"
+       git push origin main
+  4. Aguarde a publicação do Railway e teste duas contas no mesmo post.
+  5. Staff: /nexora-instagram reparar-post id:2514 (se quiser voltar um post antigo a 1/2).
+
+NÃO PRECISA rodar npm run deploy. Nenhum comando slash foi alterado.
+
+Segurança:
+  - Instalador não precisa de token, .env ou acesso ao GitHub.
+  - Backup automático de commands/kurogram.js ao instalar.
+  - Abortará sem alterações se o código do carrossel não corresponder à versão esperada.
+  - Em caso de falha, não force a instalação; envie o arquivo commands/kurogram.js atual.
+  - Não faça git add . sem revisar arquivos.
+
+Testes locais:
+  - Verificação de sintaxe JavaScript.
+  - Dois usuários clicando ao mesmo tempo: respostas privadas e zero atualizações públicas.
+  - Navegação privada, fotos via URL de anexo, autorização do visualizador.
+  - Reaplicação idempotente e re-renderização dos posts públicos em 1/N.
+  - Teste de ponta a ponta no Discord/Railway AINDA NÃO FOI executado.

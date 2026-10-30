@@ -1,0 +1,24 @@
+NEXORA v6.33.0 — DEPLOY
+
+ORDEM RECOMENDADA
+1. Atualize o BOT no Railway com a pasta Nexora-Bot-v6.33.0-Estabilidade-Profunda.
+2. Mantenha as mesmas variáveis de ambiente usadas na v6.32.0.
+3. Rode: npm run validate
+4. Faça o deploy/restart do Railway.
+5. Publique o site Nexora-Site-v5.10.0-Estabilidade-Profunda no provedor atual.
+6. Faça um hard refresh no navegador (Ctrl+F5) depois do deploy do site.
+
+BANCO DE DADOS
+- Não há migração obrigatória nesta atualização.
+- Não substitua o banco persistente do Railway por arquivos locais.
+
+COMANDOS DO DISCORD
+- Esta revisão não adiciona slash command novo.
+- Não é necessário registrar comandos novamente apenas por causa da v6.33.0.
+
+TESTE RÁPIDO APÓS DEPLOY
+- Abra Tickets e pesquise um canal pelo novo seletor.
+- Salve e recarregue a página; a seleção deve persistir.
+- Limpe o canal único de logs, salve e recarregue; ele deve continuar vazio.
+- Desative Tickets e tente usar um botão/menu antigo de ticket no Discord; o bot deve bloquear a ação.
+- Reative Tickets e confirme que painel e logs enviam somente para canais de texto compatíveis.

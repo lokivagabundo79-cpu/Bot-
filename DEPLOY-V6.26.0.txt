@@ -1,0 +1,15 @@
+NEXORA BOT v6.26.0 — WRAPPED + PROGRESSÃO AUTOMÁTICA
+
+Railway:
+1. Suba esta pasta/ZIP substituindo a versão anterior.
+2. Mantenha o MESMO volume persistente e as MESMAS variáveis de ambiente.
+3. Faça o redeploy. As tabelas do Nexora Wrapped são criadas automaticamente no banco.
+4. Esta atualização não cria slash command novo. Portanto, em regra NÃO é necessário rodar npm run deploy apenas por causa do Wrapped.
+5. Se você também ainda não sincronizou os comandos da v6.25.0 (turmas), rode uma vez:
+   npm run deploy
+
+IMPORTANTE:
+- Não apague pontos.db / banco persistente.
+- O Wrapped começa a formar histórico a partir do momento em que esta versão entra no ar; dados antigos de mensagens/call não podem ser reconstruídos automaticamente.
+- Para a promoção criar cargo de ano automaticamente, o bot precisa da permissão Gerenciar Cargos e seu cargo deve estar acima dos cargos escolares.
+- Compatível com Nexora Site v5.1.0.

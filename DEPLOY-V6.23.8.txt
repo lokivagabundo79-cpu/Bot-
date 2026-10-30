@@ -1,0 +1,10 @@
+NEXORA BOT v6.23.8 — INCREMENTAL COMMAND SYNC
+
+Railway recomendado:
+AUTO_SYNC_COMMANDS=false
+COMMAND_REGISTRATION_MODE=guild
+CLEAR_GLOBAL_COMMANDS_ON_GUILD_SYNC=true
+NEXORA_ALLOW_GLOBAL_COMMANDS=false
+NEXORA_COMMAND_SYNC_TIMEOUT_MS=12000
+
+Depois do deploy, use Identidade & Comandos no Dashboard. Renomes usam PATCH e não recriam todos os comandos.

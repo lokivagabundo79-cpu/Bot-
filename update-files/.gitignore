@@ -1,0 +1,18 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.db
+*.db-wal
+*.db-shm
+data/*.db*
+!data/.gitkeep
+backup*/
+.DS_Store
+npm-debug.log*
+
+# Activity compiled during npm postinstall
+systems/web/phone-activity/node_modules/
+systems/web/phone-ui/
+
+.nexora-backups/

@@ -1,0 +1,6 @@
+NEXORA V6.5.4 — PRONTO PARA DEPLOY
+
+Correção principal: compatibilidade automática do banco de Segurança com instalações antigas.
+O /ticket permanece sem banner.
+
+Deploy: git add . && git commit -m "Nexora V6.5.4" && git push

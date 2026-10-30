@@ -1,0 +1,25 @@
+NEXORA PHONE — APLICATIVO JOGOS (implementação inicial)
+
+Incluído:
+- Ícone Jogos na tela inicial existente.
+- 2048, Snake por movimentos, Campo Minado e Jogo da Velha vs bot.
+- Jogo da Velha entre usuários por convite usando ID Discord; convite pendente e aceitação/recusa.
+- Partidas particulares, protegidas pela autenticação existente do Phone.
+- Dados de partidas, pontuações e convites salvos em tabelas novas no SQLite.
+- Abas Jogos, Ranking, Conquistas e Meu perfil.
+
+Limitações desta entrega:
+- Recompensas de economia permanecem DESLIGADAS; é necessário verificar a API de crédito/antifraude do sistema existente antes de habilitar recompensas.
+- O multiplayer atual é por atualização manual, não tem push automático.
+- A aba Conquistas exibe conquistas calculadas das estatísticas, sem tabela separada.
+- Ainda não houve teste ponta a ponta na Activity Discord/ambiente Railway.
+
+INSTALAÇÃO
+1. Faça backup do volume/pontos.db e do projeto atual.
+2. Substitua os arquivos da aplicação por estes arquivos, preservando .env e volume do Railway.
+3. Reinstale as dependências no ambiente de destino: npm install.
+4. O postinstall do projeto executa o build:phone. Caso necessário, npm run build:phone.
+5. Inicie normalmente com npm start e teste /celular > Jogos.
+6. Não precisa registrar novo comando: usa o /celular já existente.
+
+IMPORTANTE: O zip não inclui node_modules, .env, banco de dados, nem histórico .git. Os arquivos systems/web/phone-ui/ que acompanham o projeto são uma versão compilada anterior; o build do passo 3 gera a versão nova.

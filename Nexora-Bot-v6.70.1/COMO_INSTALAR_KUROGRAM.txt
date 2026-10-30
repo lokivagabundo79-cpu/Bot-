@@ -1,0 +1,18 @@
+NEXORA — CORRECAO MENU ••• DO KUROGRAM
+
+1. Extraia o arquivo ZIP.
+2. Copie instalar-menu-kurogram-unico.js para a pasta Nexora-Bot-Atual.
+3. No CMD, estando na pasta Nexora-Bot-Atual, execute:
+
+node instalar-menu-kurogram-unico.js
+node instalar-menu-kurogram-unico.js --apply
+node --check commands\kurogram.js
+npm run validate:kurogram
+
+Se houver erros, PARE e nao publique.
+Se tudo passar:
+git add commands/kurogram.js
+git commit -m "Corrigir menu tres pontos Kurogram"
+git push origin main
+
+O instalador faz verificacao de hash e backup. Se seu kurogram.js mudou desde que voce o enviou, ele nao aplicara alteracoes. Nao inclua arquivos .env no Git.

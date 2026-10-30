@@ -1,0 +1,13 @@
+NEXORA BOT v6.23.7
+
+Correção: sincronização de comandos da Dashboard presa por mais de 30s.
+
+Recomendado no Railway:
+AUTO_SYNC_COMMANDS=false
+COMMAND_REGISTRATION_MODE=guild
+CLEAR_GLOBAL_COMMANDS_ON_GUILD_SYNC=true
+NEXORA_ALLOW_GLOBAL_COMMANDS=false
+
+AUTO_SYNC_COMMANDS=false evita competir com a sincronização manual da Dashboard em cada reinício.
+Quando adicionar/remover a estrutura de slash commands do código, rode npm run deploy uma vez.
+Renomeações feitas pelo site continuam sincronizando a guild normalmente.

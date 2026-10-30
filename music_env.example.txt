@@ -1,0 +1,5 @@
+# Configure no Railway > Variables do serviço do BOT
+LAVALINK_HOST=
+LAVALINK_PORT=2333
+LAVALINK_PASSWORD=
+LAVALINK_SECURE=false

@@ -1,0 +1,14 @@
+NEXORA v6.23.0 — DEPLOY
+
+Railway / Bot:
+1. Suba esta pasta/ZIP no projeto do bot.
+2. Mantenha COMMAND_REGISTRATION_MODE=guild para permitir nomes diferentes por servidor.
+3. Mantenha AUTO_SYNC_COMMANDS=true para sincronizar todas as guilds ao iniciar.
+4. Reinicie/deploy o serviço.
+
+Opcional para uma guild específica:
+  npm run deploy
+
+Importante:
+- Em modo guild, o Nexora sincroniza os nomes configurados de cada servidor.
+- Em modo global, os comandos usam o padrão Nexora, mas não podem ter nomes diferentes por servidor.

@@ -1,0 +1,17 @@
+NEXORA BOT v6.23.2 — COMMAND RESTORE / SAFE SYNC
+
+Railway variables recomendadas:
+COMMAND_REGISTRATION_MODE=guild
+AUTO_SYNC_COMMANDS=true
+CLEAR_GLOBAL_COMMANDS_ON_GUILD_SYNC=true
+
+Depois do deploy:
+1. Reinicie o serviço do bot.
+2. Aguarde o log "Slash commands de <servidor> sincronizados".
+3. O bot republicará todos os comandos públicos, inclusive os de módulos OFF.
+4. Módulos OFF continuam protegidos: o comando responde que o sistema está desativado.
+
+IMPORTANTE:
+- O bot não apaga mais comandos só porque um módulo está desligado.
+- O sync é abortado se a lista preparada estiver incompleta.
+- Globais antigos só são apagados depois de um sync seguro das guilds.

@@ -1,0 +1,30 @@
+VOLTAR PARA O CARROSSEL ANTERIOR — KUROGRAM
+
+O que muda:
+- Sai o mosaico/galeria de varias fotos lado a lado.
+- Volta uma imagem por vez na mensagem publica.
+- Voltam botoes Anterior / 1 de 2 / Proxima.
+- Nao abre uma mensagem privada para navegar.
+- Preserva formulario antigo (Arquivo, Legenda, Local, Marcacoes) e demais recursos.
+
+IMPORTANTE: como e uma mensagem publica do Discord, trocar a foto
+modifica a visualizacao para TODO MUNDO. Nao ha como personalizar
+essa visualizacao individualmente numa unica mensagem publica.
+
+INSTALAR
+1. Coloque voltar-carrossel-kurogram.js dentro de Nexora-Bot-Atual.
+2. Abra CMD nessa pasta e execute:
+   node voltar-carrossel-kurogram.js
+   node voltar-carrossel-kurogram.js --apply
+   node --check commands\kurogram.js
+   git diff --check
+3. Se tudo OK, execute:
+   git add commands/kurogram.js
+   git commit -m "Voltar carrossel antigo Kurogram"
+   git push origin main
+4. Depois do deploy no Railway, use /nexora-instagram reparar-post id:2516
+   para atualizar aquela publicacao antiga, se o comando existir no bot.
+
+Nao precisa rodar npm run deploy; nenhuma definicao slash foi alterada.
+Se o instalador parar, NAO force: envie o arquivo commands/kurogram.js atual.
+O backup local sera salvo na pasta commands/ e NAO deve ser enviado ao Git.

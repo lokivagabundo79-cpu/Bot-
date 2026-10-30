@@ -1,0 +1,19 @@
+NEXORA BOT v6.25.0 — TURMAS & PROGRESSÃO
+
+Railway:
+1. Suba esta versão substituindo a anterior.
+2. Mantenha o mesmo volume/banco persistente e as mesmas variáveis de ambiente.
+3. Faça o redeploy normalmente. As novas tabelas escolares são criadas automaticamente.
+4. Como /equilibrar e /turmas tiveram a estrutura atualizada, sincronize os application commands uma vez:
+   npm run deploy
+   Se AUTO_SYNC_COMMANDS=true, o boot já pode fazer essa sincronização e o comando acima fica opcional.
+
+Configuração de comandos recomendada já usada pelo projeto:
+AUTO_SYNC_COMMANDS=false
+COMMAND_REGISTRATION_MODE=guild
+CLEAR_GLOBAL_COMMANDS_ON_GUILD_SYNC=true
+NEXORA_ALLOW_GLOBAL_COMMANDS=false
+NEXORA_COMMAND_SYNC_TIMEOUT_MS=12000
+
+Não limpe o banco. Pontos, perfis, advertências, missões e históricos existentes são preservados.
+Compatível com Nexora Site v5.0.0.

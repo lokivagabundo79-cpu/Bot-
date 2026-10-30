@@ -1,0 +1,21 @@
+const fs=require('node:fs');
+const path=require('node:path');
+const base=path.resolve(__dirname,'..');
+const must=(pathName)=>fs.readFileSync(path.join(base,pathName),'utf8');
+const fail=(m)=>{throw Error('Nexora Phone: '+m)};
+const pk=require(path.join(base,'package.json'));
+const ui=require(path.join(base,'systems/web/phone-activity/package.json'));
+if(!pk.scripts['postinstall']?.includes('build:phone'))fail('build automatico ausente');
+if(!ui.dependencies['@discord/embedded-app-sdk'])fail('SDK oficial ausente');
+const command=must('commands/celular.js');
+if(!command.includes("setName('celular')")||!command.includes('launchActivity'))fail('comando /celular ausente');
+const server=must('systems/web/server.js');
+for(const key of ['phoneRoutes.handle','sendPhoneStatic','/api/phone/config','PHONE_DIST'])if(!server.includes(key))fail('servidor sem '+key);
+const routes=must('systems/web/phone-routes.js');
+for(const key of ['oauth2/token','guild.members.fetch','authorization','nexora_phone_users','nexora_phone_contacts','/api/phone/message','/api/phone/feed'])if(!routes.includes(key))fail('rotas sem '+key);
+const client=must('systems/web/phone-activity/src/main.js');
+for(const key of ['DiscordSDK','commands.authorize','commands.authenticate','/api/phone/token','render','openPage'])if(!client.includes(key))fail('frontend sem '+key);
+const product=require(path.join(base,'config/product'));
+if(String(product.version)!==pk.version)fail('versao divergente');
+
+console.log('✅ Nexora Phone: arquivos, OAuth, endpoint, build, comandos e versao verificados.');

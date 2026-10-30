@@ -1,0 +1,88 @@
+NEXORA PHONE — PRIMEIRA VERSÃO EXPERIMENTAL
+Bot v6.62.0 + Discord Activity integrada ao mesmo Railway
+===========================================================
+
+O QUE FOI PREPARADO
+- /celular abre uma Activity do Discord (não é embed nem mensagem privada).
+- Tela inicial de celular e interface responsiva com Kurogram, Mensagens, Contatos,
+  Galeria, Meu perfil, Explorar e Ajustes.
+- Kurogram: feed real do servidor, postagens visíveis e curtidas sincronizadas ao post.
+- Mensagens: histórico e envio usando o sistema de DMs do Kurogram.
+- Contatos: busca de pessoas que têm perfil no servidor e lista pessoal.
+- Galeria: publicações do próprio jogador; temas violeta, sakura e midnight.
+- Número de telefone fictício por usuário e servidor.
+- OAuth Discord; sessão temporária, verificação de membro em cada requisição;
+  tabelas SQLite NOVAS (não altera nem apaga posts, pontos ou DMs existentes).
+- O frontend é compilado no deploy do Railway (scripts postinstall -> build:phone).
+
+1. BACKUP E ATUALIZAÇÃO
+- FAÇA backup do banco persistente do Railway e do bot atual antes de publicar.
+- NÃO envie .env, pontos.db ou outro banco local e NÃO exclua o volume do Railway.
+- Se seu bot está na v6.61.4, copie o conteúdo do arquivo
+  Nexora-Bot-v6.62.0-HOTFIX-Phone.zip POR CIMA de Nexora-Bot-Atual.
+- Se a versão atual for diferente, compare alterações antes de aplicar o hotfix.
+- Alternativamente, baixe Nexora-Bot-v6.62.0-Phone-COMPLETO.zip.
+
+2. CONFIGURAÇÃO NO RAILWAY
+As variáveis devem estar no mesmo serviço do bot:
+  CLIENT_ID=ID_DO_APLICATIVO_DISCORD
+  DISCORD_CLIENT_SECRET=SEGREDO_OAUTH_DESSE_APLICATIVO
+  NEXORA_PHONE_ACTIVITY_ENABLED=true
+  AUTO_SYNC_COMMANDS=true
+  COMMAND_REGISTRATION_MODE=guild
+  PORT=3000 (ou deixe o Railway fornecer a porta)
+
+- NUNCA coloque CLIENT_SECRET ou TOKEN em páginas, prints, repositórios ou chats.
+- O comando `npm install` do Railway deve executar o postinstall: compila
+  `systems/web/phone-activity` em `systems/web/phone-ui`.
+- Se o deploy utiliza `npm install --ignore-scripts`, desabilite essa opção ou execute
+  `npm run build:phone` manualmente antes de iniciar o bot.
+- Se falhar o build, veja nos logs os erros do npm. Sem o build, a rota / retorna 503.
+
+3. DISCORD DEVELOPER PORTAL
+https://discord.com/developers/applications
+- Selecione o MESMO aplicativo Discord usado pelo Nexora (mesmo CLIENT_ID).
+- OAuth2 > Redirects: adicione https://127.0.0.1 e salve.
+- Activities > Settings: habilite Activities.
+- Activities > URL Mappings, configure os prefixos (TARGET sem https://):
+    PREFIX /        -> TARGET seu-bot.up.railway.app
+    PREFIX /cdn     -> TARGET cdn.discordapp.com
+    PREFIX /media   -> TARGET media.discordapp.net
+- Troque seu-bot.up.railway.app pelo DOMÍNIO PÚBLICO REAL do bot Railway.
+- Salve a configuração. Não mude o domínio do Dashboard: o Nexora Phone
+  usa o MESMO Railway/API do bot existente, em vez de criar outro site.
+- Atividades ainda não distribuídas podem aparecer somente para o criador,
+  equipe de desenvolvimento e pessoas autorizadas pelo Discord.
+
+4. ENVIO DO CÓDIGO PELO CMD (DENTRO DE Nexora-Bot-Atual)
+  git status
+  git add .
+  git commit -m "Nexora v6.62.0 - Phone Activity"
+  git push origin main
+- Aguarde o deploy do Railway terminar.
+- Se AUTO_SYNC_COMMANDS estiver desligado, rode `npm run deploy` com
+  CLIENT_ID/TOKEN e GUILD_ID configurados; NÃO use deploy global para esta versão.
+
+5. TESTES DEPOIS DE PUBLICAR
+- Abra https://SEU_DOMINIO_RAILWAY/health: deve retornar JSON `ok:true`.
+- Abra https://SEU_DOMINIO_RAILWAY/api/phone/config: deve informar clientId.
+- A raiz https://SEU_DOMINIO_RAILWAY/ serve o HTML da Activity;
+  ela deve ser iniciada PELO Discord, não pelo navegador comum.
+- No Discord, abra um canal de um servidor com Nexora e execute /celular.
+- Abra o Kurogram, teste trocar de tema, listar feed e curtir uma postagem.
+- Teste mensagens com 2 contas diferentes, confirmando privacidade.
+- Confira que a página original no Discord continua funcionando normalmente.
+
+6. LIMITAÇÕES DA PRIMEIRA VERSÃO
+- Não inclui banco ON-RP, chamadas de voz, câmera, notícias automáticas nem
+  publicação de mídia diretamente pelo celular (use /instagram publicar).
+- Mudanças de slides dentro da tela do celular são individuais ao celular;
+  curtidas sincronizam o post público no Discord.
+- Precisa de teste real com o aplicativo Discord e Developer Portal habilitado.
+- Nesta sessão não foi possível compilar Vite e baixar o SDK via npm, porque
+  o registro externo de pacotes não ficou acessível; validações estáticas
+  e testes simulados não substituem um teste real dentro do Discord.
+
+Documentação Discord:
+https://docs.discord.com/developers/activities/building-an-activity
+https://docs.discord.com/developers/activities/development-guides/local-development

@@ -1,0 +1,17 @@
+RAILWAY — LAVALINK
+
+Crie um SEGUNDO serviço no mesmo projeto Railway só para o Lavalink.
+
+Arquivos:
+- Dockerfile
+- application.yml
+
+Depois do deploy, use o hostname interno/privado do serviço Lavalink.
+
+No BOT:
+LAVALINK_HOST=<hostname interno>
+LAVALINK_PORT=2333
+LAVALINK_PASSWORD=CHANGE_ME
+LAVALINK_SECURE=false
+
+A senha precisa ser igual à do application.yml.

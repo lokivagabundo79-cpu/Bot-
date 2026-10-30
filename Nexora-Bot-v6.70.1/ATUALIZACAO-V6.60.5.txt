@@ -1,0 +1,32 @@
+NEXORA BOT v6.60.5 — KUROGRAM
+
+Novidades:
+- /kurogram publicar (ou /instagram publicar quando customizado): escolha tipo Post ou Reel.
+- Até 5 fotos em carrossel, exibidas uma por vez. Setas Anterior/Próxima e contador 1/5 no post.
+- Local opcional, exibido no cabeçalho da publicação.
+- Data/hora automáticas no card.
+- Correções de tratamento de erros nos convites e aceitações de colaboração.
+- Imagem do selo azul em assets/kurogram-verified.png; precisa ser cadastrada como emoji do servidor Discord.
+
+COMO PUBLICAR UM CARROSSEL:
+/instagram publicar tipo: Post / Carrossel midia1:foto1 midia2:foto2 midia3:foto3 local:Colégio Kurogane legenda:Sexta na escola
+
+COMO PUBLICAR UM REEL:
+/instagram publicar tipo: Reel midia1:video.mp4 local:Tóquio legenda:Meu Reel
+
+IMPLANTAÇÃO:
+1. Faça backup do pontos.db do volume Railway. Este ZIP não inclui banco e não deve substituí-lo.
+2. Descompacte na pasta do bot, preservando a configuração de produção.
+3. No terminal: npm ci
+4. npm run check
+5. npm run validate:kurogram
+6. npm run deploy (precisa das credenciais e do bot configurados)
+7. Atualize o serviço no Railway.
+8. No servidor Discord, crie o emoji kuverified usando assets/kurogram-verified.png.
+9. Adicione a variável KUROGRAM_VERIFIED_EMOJI_ID com o ID do emoji no Railway, e reinicie o serviço.
+
+IMPORTANTE:
+- Os testes de sintaxe/estrutura e testes de carrossel foram executados localmente.
+- Não foi feito teste de interação num servidor Discord real.
+- A validação estática global do projeto não passa sem os arquivos do site Dashboard, que não foram enviados nesta pasta do bot.
+- O Discord não permite sobrepor botões interativos na própria imagem: setas ficam abaixo da foto.

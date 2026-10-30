@@ -1,0 +1,13 @@
+NEXORA BOT v6.41.0 — DEPLOY
+
+1. Substitua a pasta do bot pela versão v6.41.0.
+2. Mantenha as mesmas variáveis de ambiente do Railway.
+3. Rode: npm install
+4. Rode: npm run deploy
+5. Reinicie o serviço do Railway.
+
+Configuração do novo sistema:
+/clube configurar canal_staff:#canal-da-staff forum:#forum-de-clubes
+/clube painel canal:#canal-publico
+
+Observação: é necessário `npm run deploy` porque foi criado o novo slash command /clube.

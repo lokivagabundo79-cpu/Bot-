@@ -1,0 +1,8 @@
+NEXORA BOT v6.26.1 — HOTFIX DE RANKING/PROGRESSÃO
+
+1. Substitua os arquivos do bot pela versão 6.26.1.
+2. Mantenha o mesmo volume/banco SQLite e as mesmas variáveis do Railway.
+3. Faça o redeploy/restart do serviço.
+4. Não é necessário executar deploy de slash commands, pois nenhum comando novo foi criado.
+
+Ao iniciar, o ciclo escolar passa a reconhecer cargo de ano + turma e corrige conflitos de cargos antigos automaticamente quando tiver permissão para Gerenciar Cargos.

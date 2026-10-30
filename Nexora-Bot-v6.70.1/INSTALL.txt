@@ -1,0 +1,28 @@
+NEXORA V6.2 — INSTALAÇÃO RÁPIDA
+
+1. Instale as dependências:
+   npm ci
+
+2. Copie .env.example para .env somente no ambiente local e configure:
+   TOKEN=...
+   CLIENT_ID=...
+   AUTO_SYNC_COMMANDS=true
+   COMMAND_REGISTRATION_MODE=guild
+
+3. Valide antes do deploy:
+   npm run validate:static
+   npm run validate:commands
+
+4. Inicie:
+   npm start
+
+5. No Discord:
+   /start bot
+   /start status
+   /customizarobot
+   /vip-configurar   # configure o sistema VIP
+
+Railway com volume persistente:
+   DATABASE_PATH=/data/pontos.db
+
+Nunca envie .env, node_modules, .git ou o banco .db para GitHub/cliente.

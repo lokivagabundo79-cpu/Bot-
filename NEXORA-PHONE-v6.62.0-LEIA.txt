@@ -1,0 +1,68 @@
+NEXORA PHONE v6.62.0 — ACTIVITY DENTRO DO DISCORD
+=================================================
+
+O QUE ESTA INCLUIDO
+- /celular abre Discord Activity nativa (necessita ativar Activities no Developer Portal).
+- Tela de celular com Kurogram, carrossel, curtidas e galeria (dados reais).
+- Mensagens reais do Kurogram, contatos separados por servidor, busca de perfis.
+- Configuracao de temas (violeta, sakura, noite) e numero ficticio unico.
+- Sessao Discord OAuth2 + validacao de membro em cada chamada de API.
+- Nada substitui/limpa o banco existente; tabelas novas sao aditivas.
+
+1. ATUALIZAR O BOT / RAILWAY
+   - Faca backup da pasta e do volume SQLite.
+   - Extraia o pacote e substitua os arquivos do projeto Nexora-Bot-Atual.
+   - NAO substitua .env, .db nem volume do Railway.
+   - Rode:
+     git add .
+     git commit -m "Nexora v6.62.0 - Nexora Phone"
+     git push origin main
+   - O npm postinstall baixa dependencias do frontend e compila a Activity na implantacao.
+     Se o Railway tiver build command personalizado, use: npm ci && npm run build:phone
+     Com o build padrao npm ci, o postinstall ja chama o build:phone.
+   - Start command do bot continua: npm start
+   - Confira que /health responde normalmente e / abre o frontend.
+
+2. ATIVAR ACTIVITY NO DISCORD (PASSO MANUAL OBRIGATORIO)
+   - Acesse https://discord.com/developers/applications e abra a MESMA aplicacao do bot.
+   - Em OAuth2 > Redirects, adicione https://127.0.0.1 (placeholder do SDK)
+   - Em Activities > URL Mappings, configure:
+       PREFIX: /
+       TARGET: dominio-do-seu-bot.up.railway.app    (sem https:// e sem barra final)
+   - Em Activities > Settings, ligue Enable Activities.
+   - Use a plataforma Web/desktop na etapa de testes.
+
+3. VARIAVEIS RAILWAY
+   CLIENT_ID = ID da aplicacao Discord (ja usado pelo bot)
+   DISCORD_CLIENT_SECRET = Client Secret da MESMA aplicacao (OAuth2 no Developer Portal)
+   NEXORA_PHONE_ACTIVITY_ENABLED = true
+   Para conta discord proxy sob outra origem, opcional:
+   NEXORA_PHONE_ACTIVITY_ORIGIN = https://SEU_CLIENT_ID.discordsays.com
+   NAO compartilhe CLIENT_SECRET publicamente, nem coloque no frontend.
+
+4. REGISTRAR O COMANDO
+   Rode npm run deploy com GUILD_ID/GUILD_IDS da guild alvo
+   ou mantenha AUTO_SYNC_COMMANDS=true e reinicie o bot.
+   IMPORTANTE: quando a Activity esta habilitada, NAO remova todos
+   os comandos globais; isso apagaria o Entry Point automatico do Discord.
+   A v6.62.0 preserva o comando global de Activity por padrao.
+
+5. TESTAR
+   - No Discord, /celular em canal do servidor (ou App Launcher > Launch).
+   - Permita identificacao do Discord quando solicitado.
+   - Kurogram: posts e curtidas; teste apos atualizar o post original.
+   - Contatos: busque usuario com perfil do Kurogram e salve.
+   - Mensagens: converse entre 2 contas no mesmo servidor.
+   - Ajustes: altere tema e confira persistencia.
+   - Verifique em /health se o servidor respondeu e que o volume SQLite e persistente.
+
+ATENCAO
+ - O Phone NAO foi instalado no Railway por esta entrega.
+ - Dependencias web nao podem ser baixadas no ambiente offline de preparacao:
+   a compilacao final do frontend ocorre no build online do Railway.
+ - O funcionamento visual dentro do cliente Discord so pode ser validado
+   depois de configurar a Activity e de publicar o bot.
+ - Sem frontend compilado, a rota / retorna codigo 503 com instrucao.
+ - Chamadas e banco RP ainda nao estao incluidos nesta versao.
+ - /health permanece, mas / passa a abrir a Activity (frontend do Phone).
+ - Se o servico depender de healthcheck /, altere-o para /health.

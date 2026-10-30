@@ -1,0 +1,44 @@
+NEXORA V6.2 • PRONTO PARA DEPLOY
+==============================
+
+RAILWAY / HOST
+1) Variáveis mínimas:
+   TOKEN=...
+   CLIENT_ID=...
+   AUTO_SYNC_COMMANDS=true
+   COMMAND_REGISTRATION_MODE=guild
+   CLEAR_GLOBAL_COMMANDS_ON_GUILD_SYNC=true
+
+2) Se houver Volume persistente em /data:
+   DATABASE_PATH=/data/pontos.db
+
+3) Build:
+   npm ci
+   npm run validate:static
+   npm run validate:commands
+
+4) Start:
+   npm start
+
+DISCORD • PRIMEIRO USO
+1) /start bot
+2) /start status
+3) /customizarobot
+4) /vip-configurar (configure cargo, bônus, preço e painel VIP)
+
+MANUTENÇÃO
+- Recurso apagado: /start reparar
+- Servidor novo: LEGACY_GUILD_ID vazio
+- Renomear slash command: /customizarobot > Configurações > Nomes dos comandos
+
+VALIDAÇÃO ESTÁTICA DESTA BUILD
+- 59 slash commands com nomes-base únicos.
+- 25 cargos + 43 canais/categorias/fóruns cobertos pelo auto-setup.
+- 0 IDs Discord hardcoded detectados no código de produção.
+- 0 tabelas SQL detectadas sem guild_id.
+- Sistema VIP validado: bônus automático, cargo, painel privado e histórico.
+- 0 possíveis segredos hardcoded detectados.
+- Pacote sem .env, .git, node_modules ou banco SQLite local.
+
+OBSERVAÇÃO
+O teste contra a API real do Discord e o teste que carrega dependências exigem npm ci e credenciais válidas no ambiente de deploy.

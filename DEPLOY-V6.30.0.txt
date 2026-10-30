@@ -1,0 +1,14 @@
+NEXORA BOT v6.30.0
+==================
+
+Atualização de backend para Tema da Dashboard e Administração comercial.
+
+No Railway, publique a pasta normalmente:
+  railway up
+
+Não há slash commands novos, então `npm run deploy` não é necessário apenas por esta versão.
+
+Confirme que o Master Owner continua configurado:
+  NEXORA_MASTER_OWNER_ID=SEU_DISCORD_USER_ID
+
+As variáveis do Railway e o banco persistente não devem ser apagados ao atualizar o código do mesmo serviço.

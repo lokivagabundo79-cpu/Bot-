@@ -1,0 +1,8 @@
+NEXORA BOT v6.31.0 — ESTABILIDADE GERAL
+
+1. Atualize BOT e SITE juntos.
+2. No Railway, mantenha o mesmo serviço e as mesmas variáveis/volume.
+3. Dentro da pasta do bot: railway up
+4. Não há slash command novo obrigatório. AUTO_SYNC_COMMANDS=true sincroniza no boot; npm run deploy é opcional.
+5. Para backups físicos, configure NEXORA_DB_BACKUP_DIR para um diretório persistente.
+6. O site não possui mais URL Railway antiga hardcoded. Configure NEXORA_API_URL no Netlify, Cloudflare Pages ou Vercel; o front usa o proxy same-origin incluído.

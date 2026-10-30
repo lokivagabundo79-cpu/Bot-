@@ -1,0 +1,14 @@
+NEXORA V6.4 SECURITY MONITORING
+
+- Central privada com 5 canais de segurança
+- Contadores persistentes
+- Watchlist + Risk Score 0-100
+- Logs de mensagens apagadas e bulk delete
+- Bans com Audit Log
+- Tentativas de nuke separadas
+- Integração com /seguranca e /central
+- Sem IDs fixos e sem duplicar canais
+- GuildModeration intent habilitado no código
+
+Validação local: 142 arquivos JavaScript passaram em node --check.
+Observação: o teste runtime do SQLite não pôde ser executado neste ambiente porque o ZIP original trazia node_modules compilado para outro sistema operacional. O pacote Full exclui node_modules para o Railway instalar a versão Linux correta.

@@ -1,0 +1,17 @@
+NEXORA V6.5.3 — PRONTO PARA DEPLOY
+
+Correções principais:
+- /ticket painel sem banner/imagem.
+- /central > Segurança conectado ao sistema real.
+- Ativar Segurança cria/repara a Central de Monitoramento.
+- Desativar Segurança remove os canais registrados pelo sistema.
+- Canais: bans, ações estranhas, fique de olho, mensagens apagadas e tentativas de nuke.
+- Eventos de Anti-Nuke/Anti-Raid/Anti-Link/Anti-Spam e mensagens apagadas conectados ao index.js.
+
+Deploy Railway:
+1. Substitua os arquivos do projeto pelos deste pacote.
+2. Mantenha suas variáveis no Railway (TOKEN, etc.).
+3. Rode/redeploye o serviço.
+4. Com AUTO_SYNC_COMMANDS=true, os slash commands sincronizam no boot.
+
+O arquivo .env não está incluído neste ZIP por segurança. Use as variáveis do Railway ou crie o seu .env local a partir do .env.example.

@@ -1,0 +1,18 @@
+NEXORA v6.21.0 — CENTRAL DE PERMISSÕES
+
+BOT / RAILWAY
+1. Substitua os arquivos do projeto pelos desta versão.
+2. Envie para o Git:
+
+   git add .
+   git commit -m "feat: central de permissoes por cargo"
+   git push origin main
+
+3. Aguarde o redeploy do Railway.
+
+Não é necessário rodar npm run deploy somente por esta atualização:
+nenhum slash command novo foi criado e nenhum nome/opção de comando foi alterado.
+
+SITE
+Suba a pasta do Nexora Site v4.7.0 no mesmo host usado atualmente.
+A aba "Permissões" depende da API do bot v6.21.0, portanto atualize o bot antes ou junto do site.

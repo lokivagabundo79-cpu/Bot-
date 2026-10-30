@@ -1,0 +1,20 @@
+RESTAURAR PUBLICACAO ANTIGA - NEXORA
+
+1) Extraia o ZIP. Copie restaurar-publicacao-kurogram.js para a pasta Nexora-Bot-Atual.
+2) Na pasta do bot, execute:
+   node restaurar-publicacao-kurogram.js
+   node restaurar-publicacao-kurogram.js --apply
+   node --check commands/kurogram.js
+3) Execute a validacao disponivel no projeto; se falhar, NAO publique.
+4) Inspecione git diff -- commands/kurogram.js e entao:
+   git add commands/kurogram.js
+   git commit -m "Restaurar formulario antigo Kurogram"
+   git push origin main
+5) Registre o slash command atualizado: npm run deploy
+
+Se o instalador disser PARADO, nao use --force: envie o texto do erro.
+O script cria um backup em commands antes de alterar.
+
+Mudanca: /publicar abre diretamente formulario com upload (1 a 5 midias),
+legenda, local e marcacoes. Tira rascunho do caminho de publicacao.
+Nao altera as opcoes do menu das publicacoes.

@@ -1,0 +1,27 @@
+NEXORA KUROGRAM — BOTAO MAIS OPCOES
+
+Corrige a organizacao da publicacao:
+Linha 1: Curtir, Nao curtir, Repostar
+Linha 2: Comentar, Comentarios, ••• Mais opções
+Ao clicar em Mais opções, as cinco acoes adicionais continuam PRIVADAS.
+
+COMO INSTALAR
+1. Extraia o arquivo corrigir-layout-mais-opcoes.js dentro de Nexora-Bot-Atual.
+2. No CMD dentro dessa pasta execute:
+
+node corrigir-layout-mais-opcoes.js
+node corrigir-layout-mais-opcoes.js --apply
+node --check commands\kurogram.js
+npm run validate:kurogram
+
+Se a validacao passar, publique:
+
+git add commands/kurogram.js
+git commit -m "Ajustar layout Mais opcoes Kurogram"
+git push origin main
+
+ATENCAO: publicacoes ja enviadas mantem componentes antigos ate a edicao via bot.
+Depois do deploy use /kurogram reparar-post id:2510 (ou nome configurado).
+Nao precisa de npm run deploy, pois nenhum comando novo foi criado.
+
+O instalador cria backup e se recusa a editar um arquivo incompatível.

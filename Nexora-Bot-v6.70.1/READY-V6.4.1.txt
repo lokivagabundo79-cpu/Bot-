@@ -1,0 +1,10 @@
+NEXORA V6.4.1 — SECURITY MASTER TOGGLE
+
+- Botão geral Ativar/Desativar Segurança no /central > Segurança.
+- Botão geral também no /seguranca configurar.
+- Ao desativar, remove automaticamente os canais registrados da Central de Monitoramento e a categoria de segurança.
+- Cancela timers para impedir que canais sejam recriados enquanto estiver desligado.
+- Ao reativar, instala/repara a Central de Monitoramento sem duplicar canais.
+- Métricas, incidentes e Risk Score continuam persistidos.
+
+Não há novo slash command nesta atualização. Normalmente não é necessário executar npm run deploy apenas por este patch de botões/handlers.

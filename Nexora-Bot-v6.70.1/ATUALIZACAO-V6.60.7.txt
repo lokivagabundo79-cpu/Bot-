@@ -1,0 +1,29 @@
+NEXORA v6.60.7 — CARROSSEL INDIVIDUAL
+
+1. Extraia este ZIP.
+2. Copie os arquivos para a pasta do bot que usa no GitHub, SEM apagar .git nem dados/volume do Railway.
+3. Dentro da pasta do repositorio, execute:
+
+npm install sharp
+npm run check
+npm run validate:kurogram
+node scripts/validate-release-consistency.js
+
+git status
+git add .
+git commit -m "Nexora Bot v6.60.7 - Carrossel individual e fotos centralizadas"
+git push origin main
+
+Railway conectado ao GitHub faz deploy automatico apos push.
+Nao ha comandos novos: npm run deploy nao e necessario nesta versao.
+
+SOBRE IMAGENS
+- Fotos verticais novas sao centralizadas por margens escuras; nao sao cortadas.
+- `sharp` e necessario para centralizar; o npm install registra a dependencia.
+- Posts antigos nao sao editados, mas o carrossel deles passa a ser individual.
+- Discord nao permite alinhar botoes exatamente as bordas dentro da propria imagem.
+
+TESTE
+- Use duas contas. Clique em Proxima na conta A. A conta B deve continuar vendo
+  a primeira foto no post publico; somente A ve a galeria privada navegando.
+- As reacoes e comentarios continuam visiveis na publicacao original.

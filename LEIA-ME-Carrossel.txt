@@ -1,0 +1,31 @@
+NEXORA KUROGRAM — CORRECAO DO CARROSSEL (POSTS COM VARIAS IMAGENS)
+
+Objetivo:
+- Manter o formulario antigo de /nexora-instagram publicar: arquivos, legenda, local e marcacoes.
+- Mostrar somente uma imagem por vez, com botoes Anterior | 1/N | Proxima.
+- Manter menu Mais opcoes, curtidas, comentarios e sistema atual.
+- Preservar os anexos salvos no Discord e nao apagar posts nem dados.
+
+INSTALAR (na pasta Nexora-Bot-Atual):
+  node instalar-carrossel-kurogram.js
+  node instalar-carrossel-kurogram.js --apply
+  node --check commands\kurogram.js
+  git diff --check
+  npm run validate:kurogram
+
+SE TUDO PASSAR:
+  git add commands/kurogram.js
+  git commit -m "Corrigir carrossel de publicacoes Kurogram"
+  git push origin main
+
+Depois que o Railway estiver online, para atualizar publicacoes antigas:
+  /nexora-instagram reparar-post id:2513
+
+Este patch nao modifica subcomandos: nao precisa npm run deploy.
+
+Seguranca:
+- O instalador simula primeiro e recusa instalar se o formato do seu arquivo for inesperado.
+- Backup local automatico antes de qualquer alteracao.
+- Nunca rode git add . sem revisar arquivos e segredos.
+- Testado localmente com uma copia restaurada e montagem de indices/anexos.
+- Ainda precisa de teste real no Discord depois do deploy.

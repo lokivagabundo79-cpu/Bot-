@@ -1,0 +1,10 @@
+NEXORA BOT v6.24.0 — COMMAND RENAME FAST
+
+Railway recomendado:
+AUTO_SYNC_COMMANDS=false
+COMMAND_REGISTRATION_MODE=guild
+CLEAR_GLOBAL_COMMANDS_ON_GUILD_SYNC=true
+NEXORA_ALLOW_GLOBAL_COMMANDS=false
+NEXORA_COMMAND_SYNC_TIMEOUT_MS=12000
+
+A tela Identidade & Comandos não cria application commands. Para comandos realmente ausentes, aguarde a cota do Discord e faça npm run deploy uma única vez.

@@ -1,0 +1,24 @@
+NEXORA v6.19.0 — UNIVERSAL
+
+1. Suba o BOT v6.19 no projeto Railway que já executa o Nexora.
+2. Preserve as variáveis de ambiente atuais.
+3. Execute o deploy normalmente:
+
+  git add .
+  git commit -m "Nexora v6.19 Universal"
+  git push origin main
+
+4. A v6.19 adiciona os slash commands /loja e /comunidade.
+   Se AUTO_SYNC_COMMANDS=true, o próprio bot sincroniza os comandos das guilds ao iniciar.
+   Para sincronização manual:
+
+  npm run deploy
+
+5. Suba o Site v4.5 no mesmo host estático usado atualmente.
+
+Novos módulos:
+- commerce
+- community
+- automations
+
+Nenhuma variável de ambiente nova é obrigatória para estes módulos.
