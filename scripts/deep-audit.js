@@ -100,8 +100,14 @@ if (siteDirs.length) {
   assert(!html.includes('1555315257646387260'), 'Dashboard ainda contém ID real de cliente/servidor em placeholder.');
   assert(!html.includes('value="exclusive"'), 'Dashboard ainda expõe o plano Exclusive.');
   assert(dashboard.includes("Number(error?.status) === 401"), 'Dashboard ainda apaga sessão em falhas transitórias.');
-  const netlifyProxy = fs.readFileSync(path.join(site, 'netlify/functions/nexora.js'), 'utf8');
-  assert(netlifyProxy.includes('12 * 1024 * 1024'), 'Proxy Netlify ainda possui limite incompatível com upload do painel.');
+  const netlifyPath = path.join(site, 'netlify/functions/nexora.js');
+  if (fs.existsSync(netlifyPath)) {
+    const netlifyProxy = fs.readFileSync(netlifyPath, 'utf8');
+    assert(netlifyProxy.includes('12 * 1024 * 1024'), 'Proxy Netlify ainda possui limite incompatível com upload do painel.');
+  } else {
+    const cloudflareWorker = fs.readFileSync(path.join(site, '_worker.js'), 'utf8');
+    assert(cloudflareWorker.includes("url.pathname.startsWith('/api/')"), 'Cloudflare Worker não possui proxy /api.');
+  }
 
   const frontRoutes = new Set();
   for (const match of dashboard.matchAll(/\bapi(?:WithTimeout)?\(\s*([`'"])(\/api\/.*?)\1/gs)) {

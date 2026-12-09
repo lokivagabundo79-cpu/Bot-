@@ -20,6 +20,6 @@ assert(load('commands/ranking-atletas.js').includes('leaderboard'),'Discord spor
 for(const page of ['dashboard.html','painel.html']){
  const html=fs.readFileSync(path.join(site,page),'utf8');
  for(const id of ['view-clubs','nxOfficialClubs','view-journalism','nxNewsForm','view-sports','nxEventForm','nxSuggestNews'])assert(html.includes(`id="${id}"`),`${page}: ${id} missing`);
- assert(html.includes('community-suite.js?v=5.64.0'),`${page}: missing frontend suite JS`);
+ assert(html.includes('assets/community-suite.js?v='),`${page}: missing frontend suite JS`);
 }
 console.log('✅ Suite Comunidade: integrações estruturais, guild-scope, Whitelist, Clubes, Jornalismo, Ranking e Editor confirmados estaticamente.');

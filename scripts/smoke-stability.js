@@ -77,9 +77,11 @@ assert(read('systems/wrapped/service.js').includes('hasRuntimeLicense'), 'Wrappe
 const siteCandidates = [process.env.NEXORA_SITE_ROOT, path.join(root, '..', 'site'), ...fs.readdirSync(path.join(root, '..'), { withFileTypes: true }).filter(entry => entry.isDirectory() && entry.name.startsWith('Nexora-Site-')).map(entry => path.join(root, '..', entry.name))].filter(Boolean);
 const siteRoot = siteCandidates.find(candidate => fs.existsSync(path.join(candidate, 'dashboard.html'))) || null;
 if (siteRoot && fs.existsSync(siteRoot)) {
-  const netlifyProxy = fs.readFileSync(path.join(siteRoot, 'netlify/functions/nexora.js'), 'utf8');
+  const netlifyPath = path.join(siteRoot, 'netlify/functions/nexora.js');
+  const netlifyProxy = fs.existsSync(netlifyPath) ? fs.readFileSync(netlifyPath, 'utf8') : null;
   const cfProxy = fs.readFileSync(path.join(siteRoot, '_worker.js'), 'utf8');
-  assert(netlifyProxy.includes('forwardedQuery') && netlifyProxy.includes("forwardedQuery.delete('path')"), 'proxy Netlify não preserva query string corretamente');
+  if (netlifyProxy) assert(netlifyProxy.includes('forwardedQuery') && netlifyProxy.includes("forwardedQuery.delete('path')"), 'proxy Netlify não preserva query string corretamente');
+  else assert(cfProxy.includes("url.pathname.startsWith('/api/')"), 'Cloudflare Worker é o proxy ativo; Netlify não é necessário.');
   assert(cfProxy.includes("url.pathname.startsWith('/api/')") && cfProxy.includes('env.ASSETS.fetch(request)'), 'proxy Cloudflare Direct Upload (_worker.js) ausente ou incompleto');
   assert(cfProxy.includes('x-nexora-proxy-secret'), 'proxy Cloudflare não encaminha NEXORA_PROXY_SECRET');
   const dashboard = fs.readFileSync(path.join(siteRoot, 'assets/dashboard.js'), 'utf8');
