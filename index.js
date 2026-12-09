@@ -1245,9 +1245,9 @@ client.once(
     }
 
 
-    console.log(
-      `🔒 Log especial: ${SPECIAL_SOURCE_CHANNEL_ID} -> ${SPECIAL_LOG_CHANNEL_ID}`
-    );
+    if (SPECIAL_SOURCE_CHANNEL_ID && SPECIAL_LOG_CHANNEL_ID) {
+      console.log(`🔒 Log especial configurado: ${SPECIAL_SOURCE_CHANNEL_ID} -> ${SPECIAL_LOG_CHANNEL_ID}`);
+    }
   }
 );
 

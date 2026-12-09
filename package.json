@@ -1,6 +1,6 @@
 {
   "name": "nexora-discord-platform",
-  "version": "6.73.0",
+  "version": "6.76.0",
   "description": "Nexora — plataforma modular para Discord com Nexora Phone Activity e Kurogram.",
   "main": "index.js",
   "scripts": {
@@ -38,7 +38,9 @@
     "validate:phone": "node scripts/validate-phone.js && node scripts/validate-phone-v670.js",
     "validate:editor": "node scripts/validate-system-editor.js",
     "validate:studio": "node scripts/validate-studio-v2.js",
-    "validate:community": "node scripts/validate-community-suite.js"
+    "validate:community": "node scripts/validate-community-suite.js",
+    "diagnose:altare": "node scripts/nexora-preflight.js",
+    "validate:os": "node scripts/validate-nexora-os.js"
   },
   "dependencies": {
     "better-sqlite3": "^12.4.1",

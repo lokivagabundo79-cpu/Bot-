@@ -51,6 +51,17 @@ async function createDatabaseBackup(label = "manual") {
   } finally {
     db.close();
   }
+  // Nunca aplique a retenção eliminando backups anteriores se o novo estiver inválido.
+  try {
+    const snapshot = new Database(destination, { fileMustExist:true, readonly:true });
+    try {
+      if (snapshot.pragma('quick_check', { simple:true }) !== 'ok')
+        throw new Error('Integridade SQLite do backup falhou.');
+    } finally { snapshot.close(); }
+  } catch(error) {
+    try { fs.unlinkSync(destination); } catch {}
+    throw error;
+  }
   prunePhysicalBackups();
   return { path: destination, size: fs.statSync(destination).size, createdAt: Date.now() };
 }

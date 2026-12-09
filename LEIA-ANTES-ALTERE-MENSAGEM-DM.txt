@@ -1,0 +1,34 @@
+NEXORA BOT v6.76.0 — CORRECAO DO COMANDO DM
+
+O QUE FOI CORRIGIDO
+- /nexora-mensagem agora possui somente o grupo DM, com as opcoes usuario e cargo.
+- A publicacao em canal foi preservada em /nexora-mensagem-canal.
+- O registro continua integrado ao carregamento e a sincronizacao de comandos do Nexora.
+- O envio em massa continua exigindo confirmacao privada antes de enviar qualquer DM.
+
+INSTALACAO NA ALTERE
+1. Faça um backup do bot atual.
+2. Extraia este ZIP e envie os arquivos do projeto para a pasta raiz da aplicacao Nexora-Bot.
+3. Substitua os arquivos de codigo quando solicitado, mas NAO apague nem substitua o arquivo .env da hospedagem.
+4. Preserve a pasta data e principalmente data/pontos.db. Este ZIP nao inclui o banco de dados nem credenciais.
+5. Mantenha/defina estas variaveis no painel da Altere:
+   AUTO_SYNC_COMMANDS=true
+   COMMAND_REGISTRATION_MODE=guild
+   NEXORA_DM_MAX_RECIPIENTS=100
+6. Reinicie a aplicacao.
+7. No log, confirme que aparecem os comandos mensagem e mensagem-canal e a linha de sincronizacao dos slash commands da guild.
+
+CONFIGURACAO DO DISCORD
+No Discord Developer Portal > aplicacao Nexora > Bot > Privileged Gateway Intents, habilite Server Members Intent.
+O projeto ja inclui GatewayIntentBits.GuildMembers no cliente.
+
+COMO USAR
+- /nexora-mensagem dm usuario
+- /nexora-mensagem dm cargo
+- /nexora-mensagem-canal (mantem a publicacao de mensagens em canal)
+
+IMPORTANTE
+- Nao envie seu .env/token para ninguem.
+- Nao envie o ZIP dentro de uma nova subpasta do projeto; os arquivos devem ficar na raiz correta da aplicacao.
+- O envio em massa e limitado por padrao a 100 membros por operacao e respeita o intervalo de envio configurado.
+- O envio real depende das permissoes de DM de cada membro e dos limites/rate limits oficiais do Discord.
