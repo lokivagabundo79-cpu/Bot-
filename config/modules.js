@@ -130,6 +130,7 @@ const CORE_COMMANDS = Object.freeze(new Set([
   "boasvindas",
   "vip-configurar",
   "mensagem",
+  "mensagem-canal",
   "celular"
 ]));
 

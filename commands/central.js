@@ -44,6 +44,7 @@ const nexoraHub = require("../systems/nexora-hub/service");
 const supportDb = require("../systems/nexora-hub/database");
 const welcomeService = require("../systems/welcome/service");
 
+const PRODUCT = require("../config/product");
 const PREFIX = "central";
 
 const MODULES = [
@@ -101,11 +102,12 @@ function baseEmbed(interaction, title, description) {
   const cfg = getGuildConfig(interaction.guildId);
 
   return new EmbedBuilder()
-    .setColor(hexToInt(cfg.theme?.primary))
+    .setColor(hexToInt(cfg.theme?.primary || "#8068F5"))
+    .setAuthor({ name: "✦ NEXORA OS  •  CENTRAL DE CONTROLE" })
     .setTitle(title)
     .setDescription(description)
     .setFooter({
-      text: `${cfg.identity?.brandName || "Bot RP"} • Central de administração`
+      text: `${String(cfg.identity?.brandName || "Servidor").slice(0, 85)}  •  Nexora v${PRODUCT.version}`
     })
     .setTimestamp();
 }

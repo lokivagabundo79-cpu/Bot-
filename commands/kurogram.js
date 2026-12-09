@@ -2562,7 +2562,7 @@ async function getKurogramChannel(
       "function"
   ) {
     throw new Error(
-      "O canal do Kurogram não foi encontrado."
+      "Não foi possível publicar: configure um canal válido em /customizarbot → Canais → Rede social e dê ao Nexora permissão de Ver canal, Enviar mensagens e Anexar arquivos."
     );
   }
 
