@@ -1530,8 +1530,7 @@ async function renameGuildCommands(guild, commandsCollection, options = {}) {
           await discordCommandHttpRequest(`${endpoint}/${encodeURIComponent(pair.existing.id)}`, {
             method: "PATCH",
             token,
-            body: { name: tempName },
-            retryRateLimit: false
+            body: { name: tempName }
           });
           pair.existing = { ...pair.existing, name: tempName };
           stats.temporaryRenames += 1;
@@ -1554,8 +1553,7 @@ async function renameGuildCommands(guild, commandsCollection, options = {}) {
       await discordCommandHttpRequest(`${endpoint}/${encodeURIComponent(pair.existing.id)}`, {
         method: "PATCH",
         token,
-        body: { name: targetName },
-        retryRateLimit: false
+        body: { name: targetName }
       });
     } catch (error) {
       throw new Error(`Falha ao renomear /${currentName || pair.entry.base}: ${discordCommandErrorMessage(error)}`);
