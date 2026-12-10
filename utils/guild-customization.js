@@ -1234,7 +1234,7 @@ function discordApiErrorFromResponse(status, data, fallback = "A API do Discord 
 async function discordCommandHttpRequest(url, { method = "GET", token, body, timeoutMs = commandSyncHttpTimeoutMs(), retryRateLimit = true } = {}) {
   if (!token) throw new Error("TOKEN do Discord não está disponível para sincronizar comandos.");
 
-  for (let attempt = 0; attempt < 2; attempt += 1) {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     let response;
@@ -1265,10 +1265,17 @@ async function discordCommandHttpRequest(url, { method = "GET", token, body, tim
       clearTimeout(timer);
     }
 
-    if (response.status === 429 && Number(data?.code) !== 30034 && retryRateLimit && attempt === 0) {
-      const retryAfterMs = Math.ceil(Number(data?.retry_after || 0) * 1000);
-      if (Number.isFinite(retryAfterMs) && retryAfterMs > 0 && retryAfterMs <= 8000) {
-        await sleep(retryAfterMs + 150);
+    if (response.status === 429 && Number(data?.code) !== 30034 && retryRateLimit && attempt < 4) {
+      const bodyRetrySeconds = Number(data?.retry_after);
+      const headerRetrySeconds = Number(
+        response.headers.get("retry-after") || response.headers.get("x-ratelimit-reset-after") || 0
+      );
+      const retrySeconds = Number.isFinite(bodyRetrySeconds) && bodyRetrySeconds > 0
+        ? bodyRetrySeconds
+        : headerRetrySeconds;
+      const retryAfterMs = Math.ceil(retrySeconds * 1000);
+      if (Number.isFinite(retryAfterMs) && retryAfterMs > 0 && retryAfterMs <= 30000) {
+        await sleep(retryAfterMs + 250 + Math.floor(Math.random() * 250));
         continue;
       }
     }
@@ -1426,7 +1433,7 @@ async function clearGlobalApplicationCommands(guild, options = {}) {
   return existing.length;
 }
 
-async function renameGuildCommands(guild, commandsCollection, options = {}) {
+async function renameGuildCommandsUnlocked(guild, commandsCollection, options = {}) {
   if (!guild?.id || !commandsCollection) return [];
 
   const entries = buildGuildCommandEntries(guild.id, commandsCollection);
@@ -1838,14 +1845,12 @@ async function syncGuildCommandsUnlocked(guild, commandsCollection, options = {}
   return verified.values;
 }
 
-async function syncGuildCommands(guild, commandsCollection, options = {}) {
-  if (!guild?.id || !commandsCollection) return [];
-  const guildId = String(guild.id);
+async function withGuildCommandSyncLock(guildIdValue, task) {
+  const guildId = String(guildIdValue || "");
+  if (!guildId || typeof task !== "function") return [];
 
   const previous = guildCommandSyncLocks.get(guildId) || Promise.resolve();
-  const current = previous
-    .catch(() => {})
-    .then(() => syncGuildCommandsUnlocked(guild, commandsCollection, options));
+  const current = previous.catch(() => {}).then(task);
   guildCommandSyncLocks.set(guildId, current);
 
   try {
@@ -1853,6 +1858,20 @@ async function syncGuildCommands(guild, commandsCollection, options = {}) {
   } finally {
     if (guildCommandSyncLocks.get(guildId) === current) guildCommandSyncLocks.delete(guildId);
   }
+}
+
+async function renameGuildCommands(guild, commandsCollection, options = {}) {
+  if (!guild?.id || !commandsCollection) return [];
+  return withGuildCommandSyncLock(guild.id, () =>
+    renameGuildCommandsUnlocked(guild, commandsCollection, options)
+  );
+}
+
+async function syncGuildCommands(guild, commandsCollection, options = {}) {
+  if (!guild?.id || !commandsCollection) return [];
+  return withGuildCommandSyncLock(guild.id, () =>
+    syncGuildCommandsUnlocked(guild, commandsCollection, options)
+  );
 }
 
 async function syncGuildCommandAliases(guild, commandsCollection, options = {}) {
